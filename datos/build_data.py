@@ -89,9 +89,9 @@ GEN = {'male': 'Hombres', 'female': 'Mujeres', 'MALE': 'Hombres', 'FEMALE': 'Muj
 age = lambda x: {'65_UP': '65+'}.get(x, x.replace('_', '-'))
 col = lambda V, i, n: [[g(r, i + j) for j in range(n)] for r in V[1:] if g(r, i)]
 aud = dict(
-    meta=dict(genero=[(GEN[k], I(a), I(im)) for k, a, im, e, c in col(dfb, 1, 5) if k in GEN],
-              edad=[(age(k), I(a), I(im)) for k, a, im, e, c in col(dfb, 7, 5) if k != 'Unknown'],
-              region=sorted([(reg(k), I(a), I(im)) for k, a, im, e, c in col(dfb, 13, 5) if k.replace(' Department', '') in NIC], key=lambda x: -x[1])),
+    meta=dict(genero=[(GEN[k], I(a), I(im), I(e)) for k, a, im, e, c in col(dfb, 1, 5) if k in GEN],
+              edad=[(age(k), I(a), I(im), I(e)) for k, a, im, e, c in col(dfb, 7, 5) if k != 'Unknown'],
+              region=sorted([(reg(k), I(a), I(im), I(e)) for k, a, im, e, c in col(dfb, 13, 5) if k.replace(' Department', '') in NIC], key=lambda x: -x[1])),
     display=dict(genero=[(GEN[k], I(im), I(c)) for k, im, c in col(dga, 1, 3) if k in GEN],
                  edad=sorted([(age(k), I(im), I(c)) for k, im, c in col(dga, 5, 3) if k != 'UNDETERMINED']),
                  region=sorted([(reg(k), I(im), I(c)) for k, im, c in col(dga, 9, 3) if k in NIC], key=lambda x: -x[1])))

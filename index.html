@@ -168,6 +168,8 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 
 .finds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .find { background: var(--panel-2); border-radius: 12px; padding: 14px; border-left: 4px solid var(--c); font-size: 13px; line-height: 1.5; }
+.find-a { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 12.5px; }
+.find-a b { color: var(--gold-l); }
 .find small { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: var(--c); margin-bottom: 4px; text-transform: uppercase; }
 
 details.notes { margin-top: 18px; color: var(--muted); font-size: 12.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
@@ -277,7 +279,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
       <p class="sub">Alcance, frecuencia y CPM mensuales; impresiones, inversión, interacciones y clics sumados por día. Noviembre está en curso.</p>
       <div class="tbl-wrap"><table class="tbl" id="tbl-mes"></table></div>
     </section>
-    <section class="card s12"><h3>Hallazgos</h3><div class="finds" id="finds" style="margin-top:12px"></div></section>
+    <section class="card s12"><h3>Hallazgos estratégicos</h3><p class="sub">Aprendizajes del año para creatividad, pauta y nuevos momentos de consumo de la marca.</p><div class="finds" id="finds" style="margin-top:12px"></div></section>
   </div>
 
   <div class="sec" id="canales"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></i><h2>Por objetivo</h2><span class="sec-line"></span><p id="per-obj">—</p></div>
@@ -342,7 +344,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   <footer class="foot"><div class="conf"><img src="img/logo_cccp_um.png" alt="CCCP | UM"><p><b>Información confidencial.</b> Propiedad de CCCP UM Nicaragua. Uso interno; no distribuir sin autorización.</p></div></footer>
 </main>
 
-<script src="datos.js?v=4"></script>
+<script src="datos.js?v=5"></script>
 <script>
 (() => {
   const D = window.ML_DATA, R = D.diario, RES = D.resumen;
@@ -419,15 +421,45 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
       <tr class="tot"><td>Total del año</td><td>—</td><td>—</td><td class="num">${F.int(m.imp)}</td><td class="num">${F.int(m.inter)}</td><td class="num">${F.int(m.link)}</td><td class="num">${F.usd(m.costo)}</td><td class="num">${F.usd(m.costo / m.imp * 1000)}</td><td>—</td><td class="num">${F.int(d.imp)}</td><td class="num">${F.int(d.clics)}</td><td class="num">${F.pct2(d.clics / d.imp)}</td><td class="num">${F.usd(d.costo)}</td><td class="num">${F.usd(d.costo / d.imp * 1000)}</td></tr></tbody>`;
   };
   const drawFinds = () => {
-    const full = MESES.filter((k) => !(k === mesUlt && enCurso)), ra = (k) => ((RES.meta || {})[k] || {}).alcance || 0;
-    const best = full.reduce((a, k) => ra(k) > ra(a) ? k : a, full[0]);
-    const eng = (k) => { const t = T(R.filter((r) => r.mes === k && r.canal === 'Meta')); return t.imp ? t.inter / t.imp : 0; }, bestE = full.reduce((a, k) => eng(k) > eng(a) ? k : a, full[0]);
-    const ctr = (k) => { const t = T(R.filter((r) => r.mes === k && r.canal === 'Display')); return t.imp ? t.clics / t.imp : 0; }, bestC = full.reduce((a, k) => ctr(k) > ctr(a) ? k : a, full[0]);
-    document.getElementById('finds').innerHTML = [
-      ['Alcance', 'var(--c-meta)', `<b>${F.mes(best)}</b> fue el mes de mayor alcance en Meta: <b>${F.int(ra(best))}</b> personas con frecuencia ${F.d2(RES.meta[best].frecuencia)}.`],
-      ['Interacción', 'var(--c-eng)', `La mejor tasa de interacción en Meta fue en <b>${F.mes(bestE)}</b>: <b>${F.pct2(eng(bestE))}</b> de las impresiones terminó en una interacción.`],
-      ['Display', 'var(--c-gdn)', `En Display, <b>${F.mes(bestC)}</b> tuvo el CTR más alto: <b>${F.pct2(ctr(bestC))}</b>. En el año van ${F.int(T(R.filter((r) => r.canal === 'Display')).clics)} clics.`]
-    ].map(([k, c, t]) => `<div class="find" style="--c:${c}"><small>${k}</small>${t}</div>`).join('');
+    const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const base = R.filter((r) => !(r.fecha === ult && enCurso)), wd = (f) => new Date(f + 'T12:00:00Z').getUTCDay();
+    const rate = (rs, k) => { const i = sum(rs, 'impresiones'); return i ? sum(rs, k) / i : 0; };
+    const porDia = (o, k) => DIAS.map((_, d) => rate(base.filter((r) => r.objetivo === o && wd(r.fecha) === d), k));
+    const ei = porDia('Interacción', 'interacciones'), ea = porDia('Alcance', 'interacciones');
+    const lmx = (v) => (v[1] + v[2] + v[3]) / 3, jv = (v) => (v[4] + v[5]) / 2;
+    const bestA = ea.indexOf(Math.max(...ea)), restA = ea.filter((_, i) => i !== bestA).reduce((s, x) => s + x, 0) / 6;
+    // Creativos: piezas con momento de consumo vs. piezas genéricas (reacciones por cada mil impresiones)
+    const MOM = /PARRILLA|FINDE|AFTER OFFICE|GRANDES MOMENTOS|AMIGOS/i;
+    const cr = {}; D.creativos_meta.forEach((x) => { const o = cr[x.anuncio] ||= { n: x.anuncio, imp: 0, rea: 0 }; o.imp += x.impresiones; o.rea += x.reacciones; });
+    const conR = Object.values(cr).filter((x) => x.rea > 0 && x.imp >= 20000);
+    const rpm = (xs) => { const i = xs.reduce((s, x) => s + x.imp, 0); return i ? xs.reduce((s, x) => s + x.rea, 0) / i * 1000 : 0; };
+    const mom = conR.filter((x) => MOM.test(x.n)), gen = conR.filter((x) => !MOM.test(x.n) && !/\d+(AGO|SEPT|NOV|OCT)/.test(x.n));
+    const topM = [...mom].sort((a, b) => b.rea / b.imp - a.rea / a.imp);
+    const nom = (n) => n.replace(/^(PPL_|PPV_)?(BOOST_)?(IG_|FB_)?/, '').replace(/_(FB|IG)$/, '').replace(/_/g, ' ').toLowerCase().replace(/^\w/, (c) => c.toUpperCase());
+    const topNames = [...new Set(topM.map((x) => nom(x.n)))].slice(0, 3);
+    const ig = conR.filter((x) => /_IG$|IG_/.test(x.n)), fb = conR.filter((x) => /_FB$|FB_/.test(x.n));
+    // Video: retención por objetivo
+    const vr = (o) => { const rs = base.filter((r) => r.objetivo === o); return { c: sum(rs, 'v25') ? sum(rs, 'v100') / sum(rs, 'v25') : 0 }; };
+    const vI = vr('Interacción'), vA = vr('Alcance');
+    // Audiencia Meta: interacciones / impresiones por edad y género
+    const am = D.audiencia.meta, er = (x) => x[2] ? x[3] / x[2] : 0;
+    const ed = am.edad.filter((x) => x[3] != null), joven = ed.filter((x) => /^(18|25)/.test(x[0])), mayor = ed.filter((x) => /^(45|55|65)/.test(x[0]));
+    const grp = (xs) => xs.reduce((s, x) => s + x[3], 0) / xs.reduce((s, x) => s + x[2], 0);
+    const muj = am.genero.find((x) => x[0] === 'Mujeres'), hom = am.genero.find((x) => x[0] === 'Hombres');
+    // Display: CTR por edad y por mes temático
+    const dd = D.audiencia.display.edad.filter((x) => x[1] > 100000), bestEd = dd.reduce((a, x) => x[2] / x[1] > a[2] / a[1] ? x : a, dd[0]);
+    const dis = base.filter((r) => r.canal === 'Display'), ctrT = rate(dis, 'clics');
+    const ctrM = MESES.filter((k) => !(k === mesUlt && enCurso)).map((k) => [k, rate(dis.filter((r) => r.mes === k), 'clics')]).sort((a, b) => b[1] - a[1])[0];
+    const pct = (v) => F.pct2(v), x = (a, b) => b ? nf(1).format(a / b) + ' veces' : '—';
+    const cards = [
+      ['Momento de consumo', 'var(--gold)', `El <b>jueves</b> es el día de la marca: en la campaña de alcance su tasa de interacción es <b>${pct(ea[4])}</b>, <b>${x(ea[4], restA)}</b> el resto de la semana, y en interacción jueves y viernes promedian <b>${pct(jv(ei))}</b> frente a <b>${pct(lmx(ei))}</b> de lunes a miércoles.`, 'Concentrar más peso de inversión de jueves a viernes y convertir el Jueves Cervecero en una plataforma fija de contenido y Display.'],
+      ['Creatividad', 'var(--c-eng)', `Las piezas que muestran un momento concreto (${topNames.map((n) => `<b>${n}</b>`).join(', ')}) generan <b>${nf(1).format(rpm(mom))}</b> reacciones por cada mil impresiones, <b>${x(rpm(mom), rpm(gen))}</b> lo que logran los mensajes genéricos de marca (${nf(1).format(rpm(gen))}).`, 'Construir la línea creativa alrededor de ocasiones: parrilla, fin de semana, after office y reuniones con amigos.'],
+      ['Formato de video', 'var(--c-rch)', `En interacción, <b>${F.pct1(vI.c)}</b> de quienes ven el 25% del video llegan al final; en alcance solo <b>${F.pct1(vA.c)}</b>. La audiencia amplia decide en los primeros segundos.`, 'Para alcance, cortes de 6 a 10 segundos con marca y producto al inicio; las versiones largas, solo para audiencias que ya interactúan.'],
+      ['Audiencia', 'var(--c-gdn)', `Los mayores de 45 interactúan al <b>${pct(grp(mayor))}</b> de sus impresiones, contra <b>${pct(grp(joven))}</b> de 18 a 34; las mujeres, al <b>${pct(er(muj))}</b> frente a <b>${pct(er(hom))}</b> de los hombres.`, 'Abrir conjuntos de anuncios de interacción para 35+ y mujeres, con creatividades que las incluyan en la ocasión de consumo.'],
+      ['Plataforma', 'var(--c-eng)', `Instagram genera <b>${nf(1).format(rpm(ig))}</b> reacciones por cada mil impresiones y Facebook <b>${nf(1).format(rpm(fb))}</b> en las piezas de interacción.`, Math.abs(rpm(ig) / rpm(fb) - 1) < 0.15 ? 'Ambas plataformas responden de forma similar: usarlas en conjunto y repartir el peso según el costo por interacción de cada pieza.' : rpm(ig) > rpm(fb) ? 'Priorizar Instagram para estrenar creatividades de interacción y dejar a Facebook la cobertura.' : 'Priorizar Facebook para estrenar creatividades de interacción y usar Instagram como refuerzo.'],
+      ['Display', 'var(--c-gdn)', `El público de <b>${bestEd[0]}</b> tiene el mejor CTR (<b>${pct(bestEd[2] / bestEd[1])}</b> contra ${pct(ctrT)} del total) y <b>${F.mes(ctrM[0])}</b> fue el mes de mejor respuesta (<b>${pct(ctrM[1])}</b>)${ctrM[0] === '2026-08' ? ', cuando Display sumó la campaña temática de Jueves Cervecero' : ''}.`, 'Mantener banners con mensaje de ocasión o temporada y ajustar pujas hacia el rango de edad con mejor respuesta.']
+    ];
+    document.getElementById('finds').innerHTML = cards.map(([k, c, t, a]) => `<div class="find" style="--c:${c}"><small>${k}</small>${t}<p class="find-a"><b>Oportunidad:</b> ${a}</p></div>`).join('');
   };
 
   // ---- Por objetivo ----
