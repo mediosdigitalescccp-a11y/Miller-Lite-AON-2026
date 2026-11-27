@@ -128,6 +128,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .tbl th { text-align: right; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding: 8px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .tbl td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .tbl th:first-child, .tbl td:first-child { text-align: left; }
+#tbl-det th:nth-child(2), #tbl-det td:nth-child(2) { text-align: center; }
 .tbl .grp th { text-align: center; color: var(--gold); border-bottom: 2px solid var(--c, var(--line)); }
 .tbl tr.tot td { font-weight: 800; border-top: 2px solid var(--line); }
 .tbl tr.partial td { color: var(--muted); font-style: italic; }
@@ -377,8 +378,8 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     document.getElementById('tag-per').textContent = perTxt();
     document.getElementById('lead').innerHTML = `${per === 'all' ? 'En lo que va de 2026' : 'En ' + F.mes(per).toLowerCase()}, las campañas Always On de Miller Lite suman <b>${F.int(t.imp)}</b> impresiones con una inversión de <b>${F.usd(t.costo)}</b>: <b>${F.int(tm.inter)}</b> interacciones en Meta y <b>${F.int(td.clics)}</b> clics en Display.`;
     const tiles = [['Inversión', F.usd(t.costo), 'Meta ' + F.usd0(tm.costo) + ' · Display ' + F.usd0(td.costo), 'var(--navy)'],
-      ['Impresiones', F.int(t.imp), 'CPM ' + F.usd(t.costo / t.imp * 1000), 'var(--gold)'],
       [rm && rm.prom ? 'Alcance Meta · promedio mensual' : 'Alcance Meta del mes', rm ? F.int(rm.alcance) : '—', rm ? 'frecuencia ' + F.d2(rm.frecuencia) : '', 'var(--c-meta)'],
+      ['Impresiones', F.int(t.imp), 'CPM ' + F.usd(t.costo / t.imp * 1000), 'var(--gold)'],
       ['Interacciones Meta', F.int(tm.inter), 'tasa ' + F.pct2(tm.inter / tm.imp) + ' de las impresiones', 'var(--c-eng)'],
       ['Clics', F.int(tm.clics + td.clics), 'Meta ' + F.M(tm.clics) + ' · Display ' + F.M(td.clics), 'var(--navy-l)'],
       [rd && rd.prom ? 'Usuarios Display · promedio mensual' : 'Usuarios únicos Display', rd ? F.int(rd.alcance) : '—', rd ? 'frecuencia ' + F.d2(rd.frecuencia) : '', 'var(--c-gdn)']];
