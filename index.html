@@ -273,7 +273,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     </section>
     <section class="card s12">
       <h3>Tabla mensual</h3>
-      <p class="sub">Alcance, frecuencia y CPM mensuales según la hoja; impresiones, inversión, interacciones y clics sumados por día. Noviembre está en curso.</p>
+      <p class="sub">Alcance, frecuencia y CPM mensuales; impresiones, inversión, interacciones y clics sumados por día. Noviembre está en curso.</p>
       <div class="tbl-wrap"><table class="tbl" id="tbl-mes"></table></div>
     </section>
     <section class="card s12"><h3>Hallazgos</h3><div class="finds" id="finds" style="margin-top:12px"></div></section>
@@ -407,7 +407,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${metMes} por mes">${g}</svg>`;
     const tp = tipFor(box), tf = metMes === 'costo' ? F.usd : F.int;
     box.querySelectorAll('rect[data-i]').forEach((rc) => { const k = MESES[+rc.dataset.i]; const on = (ev) => tp.show(ev, [F.mes(k) + (k === mesUlt && enCurso ? ' (en curso)' : ''), ...OBJ.map((o) => o.nombre + ': ' + tf(val(o, k))), ...(stacked ? ['Total: ' + tf(OBJ.reduce((s, o) => s + val(o, k), 0))] : [])]); rc.addEventListener('pointermove', on); rc.addEventListener('pointerleave', () => tp.hide()); rc.addEventListener('click', () => { const b = mb.querySelector(`button[data-v="${k}"]`); if (b) b.click(); }); });
-    document.getElementById('sub-mes').textContent = (stacked ? 'Barras apiladas por objetivo.' : 'Alcance mensual de cada campaña según la hoja (barras lado a lado; no se suman).') + ' Toca un mes para filtrar el reporte.' + (enCurso ? ' * Mes en curso.' : '');
+    document.getElementById('sub-mes').textContent = (stacked ? 'Barras apiladas por objetivo.' : 'Alcance mensual de cada campaña (barras lado a lado; no se suman).') + ' Toca un mes para filtrar el reporte.' + (enCurso ? ' * Mes en curso.' : '');
   };
   segs('seg-mes', (v) => { metMes = v; drawMes(); });
   const drawTblMes = () => {
