@@ -331,10 +331,10 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   <details class="notes">
     <summary>Notas sobre las cifras</summary>
     <ul>
-      <li>Fuente: hoja "Data Miller 2026" (pestañas Data_FB_Ads, Data_FB_REACH_Ads, Data_FB_ENG_Ads, Data_DEM_FB_Ads, Data_GA_Ads y Data_DEM_GA_Ads). Datos desde el 13 mar (Meta) y el 19 mar (Display).</li>
+      <li>Datos desde el 13 mar (Meta) y el 19 mar (Display).</li>
       <li>Meta tiene cada mes una campaña de alcance (RCH) y una de interacción (ENG); Display tiene una campaña GDN por mes (en agosto también la de Jueves Cervecero).</li>
-      <li>Alcance, frecuencia y CPM: valores mensuales que reporta la hoja. No se suman entre meses; en "Todo el año" se muestra el promedio mensual.</li>
-      <li>Clics de Meta = clics totales; clics en el enlace = link clicks de las pestañas REACH y ENG.</li>
+      <li>Alcance, frecuencia y CPM: valores de cada mes. No se suman entre meses; en "Todo el año" se muestra el promedio mensual.</li>
+      <li>Clics de Meta = clics totales; clics en el enlace = link clicks de las campañas de alcance e interacción.</li>
       <li>Inversión = costo en plataforma (Total Cost / Cost) en USD.</li>
       <li>Audiencia: acumulado del año; en Meta se mide por alcance y en Display por impresiones. Se excluyen ubicaciones fuera de Nicaragua.</li>
     </ul>
@@ -364,7 +364,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   const inPer = (r) => per === 'all' || r.mes === per;
   const sel = (o) => R.filter((r) => inPer(r) && (!o || r.objetivo === o || (o === 'Meta' && r.canal === 'Meta')));
   const T = (rs) => ({ imp: sum(rs, 'impresiones'), costo: sum(rs, 'costo'), clics: sum(rs, 'clics'), inter: sum(rs, 'interacciones'), link: sum(rs, 'link_clicks'), reac: sum(rs, 'reacciones'), v25: sum(rs, 'v25'), v75: sum(rs, 'v75'), v100: sum(rs, 'v100'), ig: sum(rs, 'visitas_ig'), dias: new Set(rs.map((r) => r.fecha)).size, desde: rs.length ? rs.reduce((a, r) => r.fecha < a ? r.fecha : a, '9') : null, hasta: rs.length ? rs.reduce((a, r) => r.fecha > a ? r.fecha : a, '') : null });
-  // Alcance/frecuencia/CPM mensual (hoja). Para todo el año: promedio de los meses.
+  // Alcance/frecuencia/CPM mensual. Para todo el año: promedio de los meses.
   const mres = (k) => { const m = RES[k] || {}; if (per !== 'all') return m[per] || null; const vs = MESES.map((x) => m[x]).filter(Boolean); if (!vs.length) return null; const av = (f) => vs.reduce((s, v) => s + (v[f] || 0), 0) / vs.length; return { alcance: av('alcance'), frecuencia: av('frecuencia'), cpm: av('cpm'), prom: true }; };
   const perTxt = () => per === 'all' ? `Todo el año · ${F.fecha(R[0].fecha)} – ${F.fecha(ult)}` : `${F.mes(per)} 2026${per === mesUlt && enCurso ? ' (en curso)' : ''}`;
 
