@@ -11,16 +11,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
 <style>
 :root {
-  --fg: #0d1f3f; --muted: #5a6680; --line: #dfe4ee; --panel: #fff; --panel-2: #f3f5fa;
+  --fg: #f3eedf; --muted: rgba(243,238,223,.68); --line: rgba(212,160,36,.18); --panel: #0c1350; --panel-2: rgba(255,255,255,.05);
   --navy: #070c3a; --navy-d: #04072a; --navy-l: #26307a; --gold: #d4a024; --gold-l: #ecc867; --red: #b3261e; --cream: #f7f3e8;
-  --c-meta: #26307a; --c-gdn: #9aa3d6; --c-rch: #070c3a; --c-eng: #d4a024;
+  --c-meta: #7f8fff; --c-gdn: #e9dcb8; --c-rch: #d4a024; --c-eng: #7f8fff; --c-line: #ffffff;
   --radius: 14px; --gap: 14px; color-scheme: light;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; font-family: "Montserrat", system-ui, sans-serif; font-size: 14px; color: var(--fg); background-color: #f4f1ea;
-  background-image: radial-gradient(1100px 600px at 100% 0%, rgba(212,160,36,.16), transparent 60%), radial-gradient(900px 500px at 0% 100%, rgba(31,75,148,.12), transparent 60%), linear-gradient(180deg, #f6f3ec, var(--cream)); background-attachment: fixed; }
+body { margin: 0; font-family: "Montserrat", system-ui, sans-serif; font-size: 14px; color: var(--fg); background-color: #070c3a; background-image: radial-gradient(1200px 700px at 100% 0%, rgba(212,160,36,.16), transparent 60%), radial-gradient(900px 600px at 0% 60%, rgba(38,48,122,.55), transparent 70%), linear-gradient(180deg, #070c3a, #04072a); background-attachment: fixed; }
 .wrap { max-width: 1440px; margin: 0 auto; padding: 0 16px 32px; }
 h1, h2, h3, h4 { margin: 0; }
 .num { font-variant-numeric: tabular-nums; }
@@ -81,27 +80,27 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .back-in .um { height: 26px; width: auto; }
 
 .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); margin-top: var(--gap); }
-.tile { background: #fff; border-radius: var(--radius); padding: 14px 16px; border: 1px solid var(--line); border-top: 4px solid var(--c, var(--navy)); box-shadow: 0 6px 18px rgba(7,12,58,.07); min-width: 0; }
+.tile { background: linear-gradient(160deg, #111a63, #0a1046); border-radius: var(--radius); padding: 14px 16px; border: 1px solid var(--line); border-top: 4px solid var(--c, var(--navy)); box-shadow: 0 6px 18px rgba(7,12,58,.07); min-width: 0; }
 .tile small { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 .tile b { display: block; font-size: 22px; font-weight: 800; margin-top: 4px; }
 .tile span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-.sec { display: flex; align-items: center; gap: 12px; margin: 34px 0 14px; color: var(--navy-d); scroll-margin-top: 64px; }
-.sec i { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(145deg, var(--navy-l), var(--navy-d)); box-shadow: 0 6px 14px rgba(7,12,58,.25); }
-.sec i svg { width: 22px; height: 22px; color: #fff; }
+.sec { display: flex; align-items: center; gap: 12px; margin: 34px 0 14px; color: #fff; scroll-margin-top: 64px; }
+.sec i { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(145deg, var(--gold-l), var(--gold)); box-shadow: 0 6px 14px rgba(7,12,58,.25); }
+.sec i svg { width: 22px; height: 22px; color: #070c3a; }
 .sec h2 { font-size: 22px; font-weight: 800; flex: none; }
 .sec-line { flex: 1; height: 2px; min-width: 24px; background: linear-gradient(90deg, var(--gold), rgba(7,12,58,.08)); border-radius: 2px; }
 .sec p { margin: 0; font-size: 12.5px; color: var(--muted); text-align: right; flex: none; max-width: 42%; }
 
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
 .s4 { grid-column: span 4; } .s6 { grid-column: span 6; } .s8 { grid-column: span 8; } .s12 { grid-column: span 12; }
-.card { background: var(--panel); border-radius: var(--radius); padding: 18px; box-shadow: 0 6px 18px rgba(7,12,58,.07); border: 1px solid var(--line); min-width: 0; position: relative; }
+.card { background: linear-gradient(165deg, #0f1758, #0a1046); border-radius: var(--radius); padding: 18px; box-shadow: 0 6px 18px rgba(7,12,58,.07); border: 1px solid var(--line); min-width: 0; position: relative; }
 .card h3 { font-size: 15px; font-weight: 800; }
 .sub { font-size: 12px; color: var(--muted); margin: 4px 0 12px; line-height: 1.45; }
 .ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
 .seg { display: inline-flex; flex-wrap: wrap; max-width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 18px; padding: 3px; gap: 2px; }
 .seg button { font-size: 12px; font-weight: 600; border: 0; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-.seg button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.seg button[aria-pressed="true"] { background: var(--gold); color: #140f02; }
 .seg button:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 .keys { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
 .keys span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
@@ -109,11 +108,11 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .chart { position: relative; width: 100%; }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .chart text { fill: var(--muted); font-size: 11px; }
-.tip { position: absolute; pointer-events: none; background: #fff; color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12px; box-shadow: 0 8px 24px rgba(7,12,58,.22); opacity: 0; transition: opacity .12s; z-index: 5; white-space: nowrap; }
+.tip { position: absolute; pointer-events: none; background: #fff; color: #0d1f3f; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12px; box-shadow: 0 8px 24px rgba(7,12,58,.22); opacity: 0; transition: opacity .12s; z-index: 5; white-space: nowrap; }
 .tip b { display: block; margin-bottom: 3px; }
 
 .objs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
-.obj { background: #fff; border-radius: var(--radius); border: 1px solid var(--line); border-top: 5px solid var(--c); box-shadow: 0 6px 18px rgba(7,12,58,.07); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+.obj { background: linear-gradient(160deg, #111a63, #0a1046); border-radius: var(--radius); border: 1px solid var(--line); border-top: 5px solid var(--c); box-shadow: 0 6px 18px rgba(7,12,58,.07); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
 .obj-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .obj-h h3 { font-size: 16px; }
 .obj-h small { font-size: 11.5px; color: var(--muted); }
@@ -129,12 +128,12 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .tbl th { text-align: right; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding: 8px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .tbl td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .tbl th:first-child, .tbl td:first-child { text-align: left; }
-.tbl .grp th { text-align: center; color: var(--navy); border-bottom: 2px solid var(--c, var(--line)); }
+.tbl .grp th { text-align: center; color: var(--gold); border-bottom: 2px solid var(--c, var(--line)); }
 .tbl tr.tot td { font-weight: 800; border-top: 2px solid var(--line); }
 .tbl tr.partial td { color: var(--muted); font-style: italic; }
 .tbl tr.sel td { background: rgba(212,160,36,.14); }
 .tbl-wrap.scroll { max-height: 520px; overflow: auto; }
-.tbl-wrap.scroll th { position: sticky; top: 0; background: #fff; z-index: 1; }
+.tbl-wrap.scroll th { position: sticky; top: 0; background: #0c1350; z-index: 1; }
 
 .cres { display: flex; flex-wrap: wrap; gap: 12px; }
 .cres > * { flex: 1 1 calc((100% - (var(--per, 5) - 1) * 12px) / var(--per, 5)); min-width: 0; }
@@ -170,7 +169,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .find { background: var(--panel-2); border-radius: 12px; padding: 14px; border-left: 4px solid var(--c); font-size: 13px; line-height: 1.5; }
 .find small { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: var(--c); margin-bottom: 4px; text-transform: uppercase; }
 
-details.notes { margin-top: 18px; color: var(--muted); font-size: 12.5px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+details.notes { margin-top: 18px; color: var(--muted); font-size: 12.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
 details.notes summary { cursor: pointer; font-weight: 700; color: var(--fg); }
 details.notes ul { line-height: 1.6; padding-left: 18px; }
 .foot { margin-top: 18px; }
@@ -178,6 +177,26 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 .conf img { height: 22px; width: auto; }
 .conf p { margin: 0; font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.85); }
 .conf b { color: #fff; }
+
+.tile, .obj, .card { border-color: rgba(212,160,36,.22); box-shadow: 0 12px 28px rgba(0,0,0,.3); }
+.tile b, .obj-k b { color: #fff; }
+.sec-line { background: linear-gradient(90deg, var(--gold), rgba(212,160,36,.05)); }
+.find { color: var(--fg); }
+.thumb { background: linear-gradient(145deg, #1b2678, #070c3a); }
+.gr3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gc { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 12px 8px; min-width: 0; position: relative; }
+.gc h4 { font-size: 13px; font-weight: 800; color: #fff; }
+.gc .keys { margin: 6px 0 2px; font-size: 11.5px; gap: 10px; }
+.gc .gsum { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--muted); }
+.gc .gsum b { color: #fff; }
+.gc .chart text { font-size: 10px; }
+.vq { display: flex; flex-direction: column; gap: 14px; padding: 12px 2px 6px; }
+.vq-r { display: grid; grid-template-columns: 54px 1fr; gap: 10px; align-items: center; font-size: 12px; }
+.vq-r > span { font-weight: 800; color: #fff; }
+.vq-b { position: relative; height: 26px; border-radius: 8px; background: rgba(255,255,255,.06); overflow: hidden; }
+.vq-b i { position: absolute; inset: 0 auto 0 0; border-radius: 8px; background: linear-gradient(90deg, var(--gold), var(--gold-l)); }
+.vq-b em { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-style: normal; font-weight: 800; font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.vq-n { font-size: 11px; color: var(--muted); grid-column: 2; margin-top: -8px; }
 
 @media (max-width: 1180px) {
   .months { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -187,6 +206,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   .objs { grid-template-columns: 1fr; }
   .s4, .s6, .s8 { grid-column: span 12; }
   .finds { grid-template-columns: 1fr; }
+  .gr3 { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .wrap { padding: 0 12px 24px; }
@@ -216,7 +236,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     <a href="#resumen" data-t="resumen">Resumen</a>
     <a href="#mes" data-t="mes">Por mes</a>
     <a href="#canales" data-t="canales">Por objetivo</a>
-    <a href="#entrega" data-t="entrega">Entrega diaria</a>
+    <a href="#entrega" data-t="entrega">Gráficos</a>
     <a href="#creativos" data-t="creativos">Creativos</a>
     <a href="#audiencia" data-t="audiencia">Audiencia</a>
     <a href="#detalle" data-t="detalle">Detalle</a>
@@ -262,9 +282,16 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   <div class="sec" id="canales"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></i><h2>Por objetivo</h2><span class="sec-line"></span><p id="per-obj">—</p></div>
   <div class="objs" id="objs"></div>
 
-  <div class="sec" id="entrega"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><h2>Entrega diaria</h2><span class="sec-line"></span><p id="per-ent">—</p></div>
-  <section class="card">
-    <h3>Entrega diaria por objetivo</h3>
+  <div class="sec" id="entrega"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><h2>Gráficos y entrega diaria</h2><span class="sec-line"></span><p id="per-ent">—</p></div>
+  <section class="card" id="graficos">
+    <h3>Gráficos por campaña</h3>
+    <div class="ctl">Campaña <span class="seg" id="seg-gra"><button type="button" data-v="Meta" aria-pressed="true">General · Meta</button><button type="button" data-v="Alcance" aria-pressed="false">Campaña de alcance</button><button type="button" data-v="Interacción" aria-pressed="false">Campaña de interacción</button></span></div>
+    <p class="sub" id="gra-sub"></p>
+    <div class="gr3" id="gra"></div>
+  </section>
+  <section class="card" style="margin-top:var(--gap)">
+    <h3>Entrega diaria</h3>
+    <div class="ctl">Campaña <span class="seg" id="seg-dia-c"><button type="button" data-v="all" aria-pressed="true">General</button><button type="button" data-v="Alcance" aria-pressed="false">Campaña de alcance</button><button type="button" data-v="Interacción" aria-pressed="false">Campaña de interacción</button></span></div>
     <div class="ctl">Ver <span class="seg" id="seg-dia"><button type="button" data-v="impresiones" aria-pressed="true">Impresiones</button><button type="button" data-v="costo" aria-pressed="false">Inversión</button><button type="button" data-v="clics" aria-pressed="false">Clics</button><button type="button" data-v="interacciones" aria-pressed="false">Interacciones</button></span></div>
     <div class="keys" id="keys-dia"></div>
     <div class="chart" id="c-dia"></div>
@@ -314,7 +341,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   <footer class="foot"><div class="conf"><img src="img/logo_cccp_um.png" alt="CCCP | UM"><p><b>Información confidencial.</b> Propiedad de CCCP UM Nicaragua. Uso interno; no distribuir sin autorización.</p></div></footer>
 </main>
 
-<script src="datos.js?v=2"></script>
+<script src="datos.js?v=3"></script>
 <script>
 (() => {
   const D = window.ML_DATA, R = D.diario, RES = D.resumen;
@@ -416,8 +443,9 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   // ---- Entrega diaria ----
   let metDia = 'impresiones';
   document.getElementById('keys-dia').innerHTML = OBJ.map((o) => `<span style="--c:${o.c}">${o.nombre}</span>`).join('');
+  let diaC = 'all';
   const drawDia = () => {
-    const rs = sel(), fechas = [...new Set(rs.map((r) => r.fecha))].sort(), box = document.getElementById('c-dia'), W = Math.max(box.clientWidth, 300), H = 280, m = { t: 14, r: 6, b: 26, l: 56 };
+    const rs = sel().filter((r) => diaC === 'all' || r.objetivo === diaC), fechas = [...new Set(rs.map((r) => r.fecha))].sort(), box = document.getElementById('c-dia'), W = Math.max(box.clientWidth, 300), H = 280, m = { t: 14, r: 6, b: 26, l: 56 };
     const val = (o, f) => sum(rs.filter((r) => r.objetivo === o.id && r.fecha === f), metDia);
     const tot = fechas.map((f) => OBJ.reduce((s, o) => s + val(o, f), 0)), max = Math.max(...tot) * 1.08 || 1, gw = (W - m.l - m.r) / fechas.length, bw = Math.max(1.5, gw * .78), y = (v) => H - m.b - v / max * (H - m.t - m.b);
     const fmt = metDia === 'costo' ? (v) => '$' + nf(0).format(v) : F.M, every = Math.ceil(fechas.length / Math.max(4, Math.floor(W / 70)));
@@ -432,6 +460,42 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     box.querySelectorAll('rect[data-i]').forEach((rc) => { const f = fechas[+rc.dataset.i]; const on = (ev) => tp.show(ev, [F.fecha(f) + (f === ult && enCurso ? ' (en curso)' : ''), ...OBJ.filter((o) => val(o, f)).map((o) => o.nombre + ': ' + tf(val(o, f)))]); rc.addEventListener('pointermove', on); rc.addEventListener('pointerdown', on); rc.addEventListener('pointerleave', () => tp.hide()); });
   };
   segs('seg-dia', (v) => { metDia = v; drawDia(); });
+  segs('seg-dia-c', (v) => { diaC = v; document.getElementById('keys-dia').innerHTML = OBJ.filter((o) => v === 'all' || o.id === v).map((o) => `<span style="--c:${o.c}">${o.nombre}</span>`).join(''); drawDia(); });
+
+  // ---- Gráficos por campaña: barras (eje izq.) + línea (eje der.) ----
+  const combo = (box, fechas, A, B, fa, fb, ta, tb, la, lb, ca, cb) => { const W = Math.max(box.clientWidth, 240), H = 210, m = { t: 10, r: B ? 46 : 8, b: 22, l: 46 };
+    const ma = Math.max(...A) * 1.1 || 1, mbx = B ? Math.max(...B) * 1.1 || 1 : 1, gw = (W - m.l - m.r) / fechas.length, bw = Math.max(1.2, gw * .72);
+    const ya = (v) => H - m.b - v / ma * (H - m.t - m.b), yb = (v) => H - m.b - v / mbx * (H - m.t - m.b), every = Math.ceil(fechas.length / Math.max(3, Math.floor(W / 64)));
+    let g = '';
+    for (let k = 0; k <= 3; k++) { const v = ma / 1.1 * k / 3, yy = ya(v); g += `<line x1="${m.l}" x2="${W - m.r}" y1="${yy}" y2="${yy}" style="stroke:var(--line)"></line><text x="${m.l - 6}" y="${yy + 3}" text-anchor="end">${fa(v)}</text>`; if (B) g += `<text x="${W - m.r + 6}" y="${yy + 3}" style="fill:${cb}">${fb(mbx / 1.1 * k / 3)}</text>`; }
+    fechas.forEach((f, i) => { const x = m.l + i * gw + (gw - bw) / 2, op = f === ult && enCurso ? .5 : .95; if (A[i]) g += `<rect x="${x}" y="${ya(A[i])}" width="${bw}" height="${H - m.b - ya(A[i])}" rx="${Math.min(2, bw / 3)}" style="fill:${ca};opacity:${op}"></rect>`;
+      if (i % every === 0) g += `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle">${F.fecha(f)}</text>`; });
+    if (B) g += `<polyline points="${fechas.map((f, i) => (m.l + i * gw + gw / 2) + ',' + yb(B[i])).join(' ')}" style="fill:none;stroke:${cb};stroke-width:2;stroke-linejoin:round"></polyline>`;
+    fechas.forEach((f, i) => { g += `<rect data-i="${i}" x="${m.l + i * gw}" y="${m.t}" width="${gw}" height="${H - m.t - m.b}" style="fill:transparent"></rect>`; });
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+    const tp = tipFor(box);
+    box.querySelectorAll('rect[data-i]').forEach((rc) => { const i = +rc.dataset.i, on = (ev) => tp.show(ev, [F.fecha(fechas[i]) + (fechas[i] === ult && enCurso ? ' (en curso)' : ''), la + ': ' + ta(A[i]), ...(B ? [lb + ': ' + tb(B[i])] : [])]); rc.addEventListener('pointermove', on); rc.addEventListener('pointerdown', on); rc.addEventListener('pointerleave', () => tp.hide()); }); };
+  let graC = 'Meta';
+  const GOLD = 'var(--gold)', BLUE = '#8fa0ff', WHITE = '#ffffff', usd2 = (v) => '$' + nf(2).format(v);
+  const drawGra = () => { const rs = sel(graC), fechas = [...new Set(rs.map((r) => r.fecha))].sort();
+    const day = (k) => fechas.map((f) => { const d = rs.filter((r) => r.fecha === f); return k === 'cpm' ? (sum(d, 'impresiones') ? sum(d, 'costo') / sum(d, 'impresiones') * 1000 : 0) : sum(d, k); });
+    const t = T(rs), box = document.getElementById('gra'), cn = graC === 'Meta' ? 'Meta (alcance + interacción)' : graC === 'Alcance' ? 'Campaña de alcance' : 'Campaña de interacción';
+    const card = (i, h, keys, sm) => `<div class="gc"><h4>${h}</h4><div class="keys">${keys}</div><div class="gsum">${sm}</div><div class="chart" data-g="${i}"></div></div>`;
+    const kb = (a) => `<span style="--c:${GOLD}">${a} (barras)</span>`, kl = (b, c) => `<span class="ln" style="--c:${c}">${b} (línea)</span>`;
+    const vid = () => { const v = [['25%', t.v25], ['75%', t.v75], ['100%', t.v100]], mx = t.v25 || 1;
+      return `<div class="gc"><h4>Visualizaciones del video</h4><div class="gsum"><span>Reproducciones al 25%: <b class="num">${F.int(t.v25)}</b></span></div><div class="vq">${v.map(([k, n]) => `<div class="vq-r"><span>${k}</span><div class="vq-b"><i style="width:${n / mx * 100}%"></i><em>${F.int(n)}</em></div><small class="vq-n">${F.pct2(n / t.imp)} de las impresiones${k !== '25%' ? ' · ' + F.pct1(n / mx) + ' de las que llegaron al 25%' : ''}</small></div>`).join('')}</div></div>`; };
+    if (graC === 'Interacción') {
+      box.innerHTML = card(0, 'Alcance vs. reacciones', kb('Alcance') + kl('Reacciones', BLUE), `<span>Reacciones: <b class="num">${F.int(t.reac)}</b></span>`) + card(1, 'Interacciones por día', `<span style="--c:${GOLD}">Interacciones</span>`, `<span>Interacciones: <b class="num">${F.int(t.inter)}</b></span><span>Tasa: <b>${F.pct2(t.inter / t.imp)}</b></span>`) + card(2, 'Impresiones vs. reacciones', kb('Impresiones') + kl('Reacciones', BLUE), `<span>Impresiones: <b class="num">${F.int(t.imp)}</b></span><span>Reacciones: <b class="num">${F.int(t.reac)}</b></span>`);
+      combo(box.querySelector('[data-g="0"]'), fechas, day('alcance'), day('reacciones'), F.M, F.M, F.int, F.int, 'Alcance', 'Reacciones', GOLD, BLUE);
+      combo(box.querySelector('[data-g="1"]'), fechas, day('interacciones'), null, F.M, null, F.int, null, 'Interacciones', '', GOLD, null);
+      combo(box.querySelector('[data-g="2"]'), fechas, day('impresiones'), day('reacciones'), F.M, F.M, F.int, F.int, 'Impresiones', 'Reacciones', GOLD, BLUE);
+    } else {
+      box.innerHTML = card(0, 'Alcance vs. impresiones', kb('Impresiones') + kl('Alcance', BLUE), `<span>Impresiones: <b class="num">${F.int(t.imp)}</b></span>`) + card(1, 'Impresiones vs. CPM', kb('Impresiones') + kl('CPM', WHITE), `<span>CPM promedio: <b>${usd2(t.costo / t.imp * 1000)}</b></span>`) + vid();
+      combo(box.querySelector('[data-g="0"]'), fechas, day('impresiones'), day('alcance'), F.M, F.M, F.int, F.int, 'Impresiones', 'Alcance', GOLD, BLUE);
+      combo(box.querySelector('[data-g="1"]'), fechas, day('impresiones'), day('cpm'), F.M, usd2, F.int, usd2, 'Impresiones', 'CPM', GOLD, WHITE);
+    }
+    document.getElementById('gra-sub').textContent = `${cn} · ${perTxt()}. Barras en el eje izquierdo y línea en el eje derecho. El alcance de cada día no se suma entre días${graC === 'Meta' ? '; en General, el alcance de un día suma las dos campañas' : ''}.`; };
+  segs('seg-gra', (v) => { graC = v; drawGra(); });
 
   // ---- Creativos ----
   let creCh = 'Meta';
@@ -473,13 +537,13 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     document.getElementById('tbl-det').innerHTML = `<thead><tr><th>Fecha</th><th>Campaña</th>${cols.map(([h]) => `<th>${h}</th>`).join('')}<th>Inversión</th><th>CPM</th></tr></thead><tbody>${tr(tot, true)}${rs.map((r) => tr(r)).join('')}</tbody>`; };
   segs('seg-det', (v) => { detO = v; drawTabla(); });
 
-  const drawAll = () => { drawHead(); drawMes(); drawTblMes(); drawObjs(); drawDia(); drawCre(); drawTabla(); };
+  const drawAll = () => { drawHead(); drawMes(); drawTblMes(); drawObjs(); drawGra(); drawDia(); drawCre(); drawTabla(); };
   drawAll(); drawFinds(); drawAud();
 
   const links = [...document.querySelectorAll('.nav a')];
   const spy = () => { let c = links[0].dataset.t; links.forEach((a) => { const t = document.getElementById(a.dataset.t); if (t && t.getBoundingClientRect().top <= 120) c = a.dataset.t; }); links.forEach((a) => a.classList.toggle('on', a.dataset.t === c)); };
   addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true }); spy();
-  let w = innerWidth, to; addEventListener('resize', () => { clearTimeout(to); to = setTimeout(() => { if (innerWidth !== w) { w = innerWidth; drawMes(); drawDia(); fitCres(document.getElementById('cres')); } }, 150); });
+  let w = innerWidth, to; addEventListener('resize', () => { clearTimeout(to); to = setTimeout(() => { if (innerWidth !== w) { w = innerWidth; drawMes(); drawGra(); drawDia(); fitCres(document.getElementById('cres')); } }, 150); });
 })();
 </script>
 </body>
