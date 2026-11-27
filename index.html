@@ -292,11 +292,11 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   </section>
   <section class="card" style="margin-top:var(--gap)">
     <h3>Entrega diaria</h3>
-    <div class="ctl">Campaña <span class="seg" id="seg-dia-c"><button type="button" data-v="all" aria-pressed="true">General</button><button type="button" data-v="Alcance" aria-pressed="false">Campaña de alcance</button><button type="button" data-v="Interacción" aria-pressed="false">Campaña de interacción</button></span></div>
+    <div class="ctl">Campaña <span class="seg" id="seg-dia-c"><button type="button" data-v="Alcance" aria-pressed="true">Meta · alcance</button><button type="button" data-v="Interacción" aria-pressed="false">Meta · interacción</button><button type="button" data-v="Display" aria-pressed="false">Display</button></span></div>
     <div class="ctl">Ver <span class="seg" id="seg-dia"><button type="button" data-v="impresiones" aria-pressed="true">Impresiones</button><button type="button" data-v="costo" aria-pressed="false">Inversión</button><button type="button" data-v="clics" aria-pressed="false">Clics</button><button type="button" data-v="interacciones" aria-pressed="false">Interacciones</button></span></div>
     <div class="keys" id="keys-dia"></div>
     <div class="chart" id="c-dia"></div>
-    <p class="sub" style="margin:8px 0 0">El último día está en curso (barras más claras). Interacciones solo aplica a Meta.</p>
+    <p class="sub" style="margin:8px 0 0">Entrega de cada campaña por día. La vista general por objetivo está en Resultados por mes. El último día está en curso (barras más claras).</p>
   </section>
 
   <figure class="break" aria-label="Miller Time">
@@ -443,10 +443,13 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 
   // ---- Entrega diaria ----
   let metDia = 'impresiones';
-  document.getElementById('keys-dia').innerHTML = OBJ.map((o) => `<span style="--c:${o.c}">${o.nombre}</span>`).join('');
-  let diaC = 'all';
+  let diaC = 'Alcance';
+  const keysDia = () => { document.getElementById('keys-dia').innerHTML = OBJ.filter((o) => o.id === diaC).map((o) => `<span style="--c:${o.c}">${o.nombre}</span>`).join('');
+    const bi = document.querySelector('#seg-dia button[data-v="interacciones"]'); bi.hidden = diaC === 'Display';
+    if (diaC === 'Display' && metDia === 'interacciones') { metDia = 'impresiones'; document.querySelectorAll('#seg-dia button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === metDia))); } };
+  keysDia();
   const drawDia = () => {
-    const rs = sel().filter((r) => diaC === 'all' || r.objetivo === diaC), fechas = [...new Set(rs.map((r) => r.fecha))].sort(), box = document.getElementById('c-dia'), W = Math.max(box.clientWidth, 300), H = 280, m = { t: 14, r: 6, b: 26, l: 56 };
+    const rs = sel().filter((r) => r.objetivo === diaC), fechas = [...new Set(rs.map((r) => r.fecha))].sort(), box = document.getElementById('c-dia'), W = Math.max(box.clientWidth, 300), H = 280, m = { t: 14, r: 6, b: 26, l: 56 };
     const val = (o, f) => sum(rs.filter((r) => r.objetivo === o.id && r.fecha === f), metDia);
     const tot = fechas.map((f) => OBJ.reduce((s, o) => s + val(o, f), 0)), max = Math.max(...tot) * 1.08 || 1, gw = (W - m.l - m.r) / fechas.length, bw = Math.max(1.5, gw * .78), y = (v) => H - m.b - v / max * (H - m.t - m.b);
     const fmt = metDia === 'costo' ? (v) => '$' + nf(0).format(v) : F.M, every = Math.ceil(fechas.length / Math.max(4, Math.floor(W / 70)));
@@ -461,7 +464,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     box.querySelectorAll('rect[data-i]').forEach((rc) => { const f = fechas[+rc.dataset.i]; const on = (ev) => tp.show(ev, [F.fecha(f) + (f === ult && enCurso ? ' (en curso)' : ''), ...OBJ.filter((o) => val(o, f)).map((o) => o.nombre + ': ' + tf(val(o, f)))]); rc.addEventListener('pointermove', on); rc.addEventListener('pointerdown', on); rc.addEventListener('pointerleave', () => tp.hide()); });
   };
   segs('seg-dia', (v) => { metDia = v; drawDia(); });
-  segs('seg-dia-c', (v) => { diaC = v; document.getElementById('keys-dia').innerHTML = OBJ.filter((o) => v === 'all' || o.id === v).map((o) => `<span style="--c:${o.c}">${o.nombre}</span>`).join(''); drawDia(); });
+  segs('seg-dia-c', (v) => { diaC = v; keysDia(); drawDia(); });
 
   // ---- Gráficos por campaña: barras (eje izq.) + línea (eje der.) ----
   const combo = (box, fechas, A, B, fa, fb, ta, tb, la, lb, ca, cb) => { const W = Math.max(box.clientWidth, 240), H = 210, m = { t: 10, r: B ? 46 : 8, b: 22, l: 46 };
