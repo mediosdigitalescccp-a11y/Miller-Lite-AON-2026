@@ -311,7 +311,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     <p class="more" id="cre-more"></p>
   </section>
 
-  <div class="sec" id="audiencia"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16.5 4.6A3 3 0 0 1 17 10.4M18 14.5c2 .6 3.2 2.4 3.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><h2>Audiencia</h2><span class="sec-line"></span><p>Acumulado del año (la hoja no la separa por mes)</p></div>
+  <div class="sec" id="audiencia"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16.5 4.6A3 3 0 0 1 17 10.4M18 14.5c2 .6 3.2 2.4 3.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><h2>Audiencia</h2><span class="sec-line"></span><p>Acumulado del año</p></div>
   <section class="card">
     <div class="ctl" style="margin-top:0">Canal <span class="seg" id="seg-aud"><button type="button" data-v="meta" aria-pressed="true">Meta</button><button type="button" data-v="display" aria-pressed="false">Display</button></span></div>
     <p class="sub" id="aud-sub"></p>
@@ -524,7 +524,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   // ---- Audiencia ----
   let audCh = 'meta';
   const drawAud = () => { const a = D.audiencia[audCh], col = audCh === 'meta' ? 'var(--c-meta)' : 'var(--c-gdn)', lab = audCh === 'meta' ? 'alcance' : 'impresiones';
-    document.getElementById('aud-sub').textContent = audCh === 'meta' ? 'Distribución del alcance acumulado del año en Meta.' : 'Distribución de las impresiones acumuladas del año en Display (sin segmentos indeterminados).';
+    document.getElementById('aud-sub').textContent = audCh === 'meta' ? 'Distribución del alcance acumulado del año en Meta.' : 'Distribución de las impresiones acumuladas del año en Display.';
     const gt = a.genero.reduce((s, r) => s + r[1], 0), GC = { Mujeres: 'var(--red)', Hombres: 'var(--navy-l)' };
     const et = a.edad.reduce((s, r) => s + r[1], 0), em = Math.max(...a.edad.map((r) => r[1])), rt = a.region.reduce((s, r) => s + r[1], 0), top = a.region.slice(0, 7), rm = top[0][1];
     document.getElementById('aud').innerHTML = `<div><h4>Género</h4><div class="gbar">${a.genero.map(([k, v]) => `<i style="width:${v / gt * 100}%;background:${GC[k]}"></i>`).join('')}</div><div class="gl">${a.genero.map(([k, v]) => `<div><i style="background:${GC[k]}"></i><span>${k}</span><b class="num">${F.pct(v / gt)}</b></div>`).join('')}</div><p class="sub" style="margin:auto 0 0">${F.int(gt)} de ${lab}</p></div>
