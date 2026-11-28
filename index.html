@@ -151,6 +151,9 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .cre-body span { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
 .cre-body b { white-space: nowrap; }
 .more { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+.cre-btn { margin-top: 12px; border: 1px solid var(--gold); background: transparent; color: var(--gold-l); font: inherit; font-size: 12.5px; font-weight: 700; padding: 8px 18px; border-radius: 999px; cursor: pointer; }
+.cre-btn:hover { background: var(--gold); color: #140f02; }
+.cre-btn[hidden] { display: none; }
 
 .aud { display: grid; grid-template-columns: .8fr 1fr 1.2fr; gap: 12px; }
 .aud > div { background: var(--panel-2); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; }
@@ -311,6 +314,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     <p class="sub" id="cre-sub"></p>
     <div class="cres" id="cres"></div>
     <p class="more" id="cre-more"></p>
+    <div style="text-align:center"><button type="button" class="cre-btn" id="cre-btn" hidden></button></div>
   </section>
 
   <div class="sec" id="audiencia"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16.5 4.6A3 3 0 0 1 17 10.4M18 14.5c2 .6 3.2 2.4 3.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><h2>Audiencia</h2><span class="sec-line"></span><p>Acumulado del año</p></div>
@@ -537,21 +541,23 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   let creCh = 'Meta';
   const fitCres = (box) => { const n = box.children.length, max = innerWidth <= 760 ? 2 : innerWidth <= 1180 ? 3 : 5, rows = Math.ceil(n / max) || 1; box.style.setProperty('--per', Math.ceil(n / rows)); };
   const NET = (n) => /_IG_|_IG$/.test(n) ? ['Instagram', '#d62976'] : /_FB_|_FB$/.test(n) ? ['Facebook', 'var(--c-meta)'] : ['Meta', 'var(--navy)'];
+  let creN = 10; const creBtn = (tot) => { const b = document.getElementById('cre-btn'); b.hidden = tot <= 10; b.textContent = creN < tot ? `Ver más (${tot - creN} anuncios más)` : 'Ver menos'; b.dataset.tot = tot; };
+  document.getElementById('cre-btn').addEventListener('click', (e) => { const tot = +e.currentTarget.dataset.tot; creN = creN < tot ? tot : 10; drawCre(); });
   const drawCre = () => { const box = document.getElementById('cres');
     if (creCh === 'Meta') { const t = {}; D.creativos_meta.filter(inPer).forEach((r) => { const o = t[r.anuncio] ||= { anuncio: r.anuncio, impresiones: 0, reacciones: 0, desde: r.desde, hasta: r.hasta }; o.impresiones += r.impresiones; o.reacciones += r.reacciones; if (r.desde < o.desde) o.desde = r.desde; if (r.hasta > o.hasta) o.hasta = r.hasta; });
-      const pool = Object.values(t).sort((a, b) => b.impresiones - a.impresiones), top = pool.slice(0, 10);
+      const pool = Object.values(t).sort((a, b) => b.impresiones - a.impresiones), top = pool.slice(0, creN);
       document.getElementById('cre-sub').textContent = 'Anuncios de Meta ordenados por impresiones en el periodo. PPL = publicación con imagen, PPV = video, MP = carrusel, BOOST = publicación orgánica pautada.';
       box.innerHTML = top.map((r, i) => { const u = D.url_meta[r.anuncio] || '', ob = D.obj_creativo[r.anuncio] || '';
         return `<article class="cre"><div class="thumb">${u ? `<span class="bgi" style="background-image:url('${esc(u)}')"></span><img src="${esc(u)}" alt="Creativo ${esc(r.anuncio)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.previousElementSibling.remove();this.remove()">` : ''}<div class="ph" style="z-index:0">${esc(r.anuncio.replace(/_/g, ' '))}</div><span class="rank">#${i + 1}</span><span class="net" style="--n:${NET(r.anuncio)[1]}">${NET(r.anuncio)[0]}</span></div><div class="cre-body"><div class="cre-name">${esc(r.anuncio.replace(/_/g, ' '))}</div><div><span>Impresiones</span><b class="num">${F.M(r.impresiones)}</b></div>${r.reacciones ? `<div><span>Reacciones</span><b class="num">${F.int(r.reacciones)}</b></div>` : ''}${ob ? `<div><span>Objetivo</span><b>${esc(ob)}</b></div>` : ''}<div><span>Fechas</span><b>${F.fecha(r.desde)} – ${F.fecha(r.hasta)}</b></div></div></article>`; }).join('');
-      document.getElementById('cre-more').textContent = pool.length > top.length ? `Se muestran los ${top.length} principales de ${pool.length}. Las imágenes vienen de Meta y pueden dejar de verse cuando Meta renueve sus enlaces.` : '';
+      document.getElementById('cre-more').textContent = `Se muestran ${top.length} de ${pool.length} anuncios. Las imágenes vienen de Meta y pueden dejar de verse cuando Meta renueve sus enlaces.`; creBtn(pool.length);
     } else { const t = {}; D.creativos_gdn.filter(inPer).forEach((r) => { const o = t[r.url] ||= { url: r.url, impresiones: 0, clics: 0, costo: 0, desde: r.desde, hasta: r.hasta }; o.impresiones += r.impresiones; o.clics += r.clics; o.costo += r.costo; if (r.desde < o.desde) o.desde = r.desde; if (r.hasta > o.hasta) o.hasta = r.hasta; });
-      const pool = Object.values(t).sort((a, b) => b.impresiones - a.impresiones), top = pool.slice(0, 10);
+      const pool = Object.values(t).sort((a, b) => b.impresiones - a.impresiones), top = pool.slice(0, creN);
       document.getElementById('cre-sub').textContent = 'Banners de Display ordenados por impresiones en el periodo.';
       box.innerHTML = top.map((r, i) => `<article class="cre"><div class="thumb"><img src="${r.url ? esc(r.url) : 'img/gdn_adaptable.webp'}" alt="Banner ${i + 1}" loading="lazy" style="background:#f3f5fa" onerror="this.remove()"><div class="ph" style="z-index:0">${r.url ? 'Banner' : 'Anuncio adaptable'}</div><span class="rank">#${i + 1}</span></div><div class="cre-body"><div class="cre-name">${r.url ? 'Banner ' + esc(r.url.split('/').pop().slice(-6)) : 'Anuncio adaptable'}</div><div><span>Impresiones</span><b class="num">${F.M(r.impresiones)}</b></div><div><span>Clics</span><b class="num">${F.int(r.clics)}</b></div><div><span>CTR</span><b class="num">${F.pct2(r.clics / r.impresiones)}</b></div><div><span>Fechas</span><b>${F.fecha(r.desde)} – ${F.fecha(r.hasta)}</b></div></div></article>`).join('');
-      document.getElementById('cre-more').textContent = pool.length > top.length ? `Se muestran los ${top.length} principales de ${pool.length}.` : '';
+      document.getElementById('cre-more').textContent = `Se muestran ${top.length} de ${pool.length} banners.`; creBtn(pool.length);
     }
     fitCres(box); };
-  segs('seg-cre', (v) => { creCh = v; drawCre(); });
+  segs('seg-cre', (v) => { creCh = v; creN = 10; drawCre(); });
 
   // ---- Audiencia ----
   let audCh = 'meta';
