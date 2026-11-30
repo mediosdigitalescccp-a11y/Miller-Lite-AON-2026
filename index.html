@@ -137,7 +137,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .tbl-wrap.scroll th { position: sticky; top: 0; background: #0c1350; z-index: 1; }
 
 .cres { display: flex; flex-wrap: wrap; gap: 12px; }
-.cres > * { flex: 1 1 calc((100% - (var(--per, 5) - 1) * 12px) / var(--per, 5)); min-width: 0; }
+.cres > * { flex: 0 0 calc((100% - (var(--k, var(--per, 5)) - 1) * 12px) / var(--k, var(--per, 5))); min-width: 0; }
 .cre { background: var(--panel-2); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--line); text-decoration: none; color: inherit; }
 .thumb { position: relative; aspect-ratio: 4 / 3; background: linear-gradient(145deg, var(--navy-l), var(--navy-d)); overflow: hidden; }
 .thumb .bgi { position: absolute; inset: -12px; background: center / cover no-repeat; filter: blur(14px) brightness(.6); }
@@ -539,7 +539,8 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 
   // ---- Creativos ----
   let creCh = 'Meta';
-  const fitCres = (box) => { const n = box.children.length, max = innerWidth <= 760 ? 2 : innerWidth <= 1180 ? 3 : 5, rows = Math.ceil(n / max) || 1; box.style.setProperty('--per', Math.ceil(n / rows)); };
+  const fitCres = (box) => { const n = box.children.length, max = innerWidth <= 760 ? 2 : innerWidth <= 1180 ? 3 : 5, rows = Math.ceil(n / max) || 1, base = Math.floor(n / rows), extra = n % rows; box.style.setProperty('--per', Math.ceil(n / rows));
+    let i = 0; for (let r = 0; r < rows; r++) { const k = base + (r < extra ? 1 : 0); for (let j = 0; j < k && i < n; j++, i++) box.children[i].style.setProperty('--k', k); } };
   const NET = (n) => /_IG_|_IG$/.test(n) ? ['Instagram', '#d62976'] : /_FB_|_FB$/.test(n) ? ['Facebook', 'var(--c-meta)'] : ['Meta', 'var(--navy)'];
   let creN = 10; const creBtn = (tot) => { const b = document.getElementById('cre-btn'); b.hidden = tot <= 10; b.textContent = creN < tot ? `Ver más (${tot - creN} anuncios más)` : 'Ver menos'; b.dataset.tot = tot; };
   document.getElementById('cre-btn').addEventListener('click', (e) => { const tot = +e.currentTarget.dataset.tot; creN = creN < tot ? tot : 10; drawCre(); });
