@@ -55,7 +55,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .period { margin-top: var(--gap); background: var(--navy); color: #fff; border-radius: 18px; padding: 16px 20px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 22px; align-items: center; box-shadow: 0 10px 26px rgba(7,12,58,.2); border-top: 3px solid var(--gold); }
 .period h3 { font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
 .period h3 small { display: block; font-size: 11px; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.65); font-weight: 500; margin-top: 4px; max-width: 220px; line-height: 1.4; }
-.months { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.months { display: grid; grid-template-columns: minmax(0, 1.35fr) repeat(var(--nm, 10), minmax(0, 1fr)); gap: 6px; }
 .months button { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); color: #fff; border-radius: 12px; padding: 9px 4px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
 .months button small { display: block; font-size: 10px; font-weight: 600; color: rgba(255,255,255,.6); margin-top: 2px; }
 .months button:hover { background: rgba(255,255,255,.14); }
@@ -206,6 +206,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 
 @media (max-width: 1180px) {
   .months { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .months button.all { grid-column: 1 / -1; }
   .period { grid-template-columns: 1fr; }
   .period h3 small { max-width: none; }
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -224,8 +225,9 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   .break-in, .back-in { padding: 22px 20px; }
   .back { justify-content: flex-start; align-items: flex-end; min-height: 460px; }
   .back::before { background: linear-gradient(0deg, rgba(4,7,42,.96) 0%, rgba(7,12,58,.75) 50%, rgba(7,12,58,.1) 100%); }
-  .months { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .months button.all { grid-column: span 3; }
+  .months { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .months button { padding: 8px 2px; font-size: 12px; }
+  .months button small { font-size: 8.5px; white-space: nowrap; letter-spacing: -.1px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .aud { grid-template-columns: 1fr; }
   .sec p { display: none; }
@@ -376,7 +378,8 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 
   // Selector de periodo
   const mb = document.getElementById('months');
-  mb.innerHTML = `<button type="button" class="all" data-v="all" aria-pressed="true">Todo el año<small>${F.fecha(R[0].fecha)} – ${F.fecha(ult)}</small></button>` + MESES.map((m) => `<button type="button" data-v="${m}" aria-pressed="false">${MESL[+m.slice(5) - 1].slice(0, 3)}<small>${F.M(sum(R.filter((r) => r.mes === m), 'impresiones'))} imp.</small></button>`).join('');
+  mb.innerHTML = `<button type="button" class="all" data-v="all" aria-pressed="true">Todo el año<small>${F.fecha(R[0].fecha)} – ${F.fecha(ult)}</small></button>` + MESES.map((m) => `<button type="button" data-v="${m}" aria-pressed="false">${MESL[+m.slice(5) - 1].slice(0, 3)}<small>${F.M(sum(R.filter((r) => r.mes === m), 'impresiones')).replace(/\.0 mil$/, ' mil')} imp.</small></button>`).join('');
+  mb.style.setProperty('--nm', MESES.length);
   segs('months', (v) => { per = v; drawAll(); });
 
   const drawHead = () => {
