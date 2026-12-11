@@ -383,12 +383,12 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     const rs = sel(), t = T(rs), tm = T(sel('Meta')), td = T(sel('Display')), rm = mres('meta'), rd = mres('display');
     document.getElementById('tag-per').textContent = perTxt();
     document.getElementById('lead').innerHTML = `${per === 'all' ? 'En lo que va de 2026' : 'En ' + F.mes(per).toLowerCase()}, las campañas Always On de Miller Lite suman <b>${F.int(t.imp)}</b> impresiones con una inversión de <b>${F.usd(t.costo)}</b>: <b>${F.int(tm.inter)}</b> interacciones en Meta y <b>${F.int(td.clics)}</b> clics en Display.`;
-    const tiles = [['Inversión', F.usd(t.costo), 'Meta ' + F.usd0(tm.costo) + ' · Display ' + F.usd0(td.costo), 'var(--navy)'],
-      [rm && rm.prom ? 'Alcance Meta · promedio mensual' : 'Alcance Meta del mes', rm ? F.int(rm.alcance) : '—', rm ? 'frecuencia ' + F.d2(rm.frecuencia) : '', 'var(--c-meta)'],
+    const tiles = [[rm && rm.prom ? 'Alcance Meta · promedio mensual' : 'Alcance Meta del mes', rm ? F.int(rm.alcance) : '—', rm ? 'frecuencia ' + F.d2(rm.frecuencia) : '', 'var(--c-meta)'],
+      [rd && rd.prom ? 'Usuarios Display · promedio mensual' : 'Usuarios únicos Display', rd ? F.int(rd.alcance) : '—', rd ? 'frecuencia ' + F.d2(rd.frecuencia) : '', 'var(--c-gdn)'],
       ['Impresiones', F.int(t.imp), 'CPM ' + F.usd(t.costo / t.imp * 1000), 'var(--gold)'],
       ['Interacciones Meta', F.int(tm.inter), 'tasa ' + F.pct2(tm.inter / tm.imp) + ' de las impresiones', 'var(--c-eng)'],
       ['Clics', F.int(tm.clics + td.clics), 'Meta ' + F.M(tm.clics) + ' · Display ' + F.M(td.clics), 'var(--navy-l)'],
-      [rd && rd.prom ? 'Usuarios Display · promedio mensual' : 'Usuarios únicos Display', rd ? F.int(rd.alcance) : '—', rd ? 'frecuencia ' + F.d2(rd.frecuencia) : '', 'var(--c-gdn)']];
+      ['Inversión', F.usd(t.costo), 'Meta ' + F.usd0(tm.costo) + ' · Display ' + F.usd0(td.costo), 'var(--navy)']];
     document.getElementById('tiles').innerHTML = tiles.map(([a, b, c, col]) => `<div class="tile" style="--c:${col}"><small>${a}</small><b class="num">${b}</b><span>${c}</span></div>`).join('');
     document.getElementById('break-k').innerHTML = [['Impresiones', F.M(t.imp)], ['Interacciones', F.M(tm.inter)], ['Clics', F.M(tm.clics + td.clics)]].map(([a, b]) => `<div><small>${a}</small><b class="num">${b}</b></div>`).join('');
     document.getElementById('back-txt').textContent = `Campañas Always On de Miller Lite en Meta y Google Display · ${perTxt()}. Datos al ${F.fecha(ult)} · CCCP UM Nicaragua.`;
